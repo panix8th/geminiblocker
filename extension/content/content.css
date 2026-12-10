@@ -1,0 +1,103 @@
+/*
+ * No Gemini — content/content.css
+ * Registered together with the content script, and only while at least one
+ * feature is switched on. Every rule targets an attribute or class that the
+ * content script sets itself, so this file never changes Google's markup on
+ * its own. All Google selectors live in rules.js.
+ */
+
+/* ---- Hidden matches ------------------------------------------------------
+ * The content script adds data-nogemini="<feature ids>" only for features
+ * that are switched on and removes it again when they are switched off, so
+ * the element comes back instantly. Nothing is ever removed from the page. */
+[data-nogemini] {
+  display: none !important;
+}
+
+/* ---- Debug mode: outline matches instead of hiding them ------------------ */
+[data-nogemini-debug] {
+  outline: 2px solid #e5484d !important;
+  outline-offset: -2px !important;
+}
+
+/* The label sits at the element's start without taking up space
+ * (absolute position without offsets = where it would have been). */
+[data-nogemini-debug]::before {
+  content: attr(data-nogemini-label) !important;
+  position: absolute !important;
+  z-index: 2147483646 !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 1px 6px !important;
+  border: 0 !important;
+  border-radius: 0 0 4px 0 !important;
+  background: #e5484d !important;
+  color: #fff !important;
+  font: 600 11px/16px system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  opacity: 0.95 !important;
+}
+
+/* ---- Layout fixes after hiding a sidebar (features #3 / #8) --------------
+ * Only set when a neighbour kept exactly the sidebar's width free. */
+[data-nogemini-fix~="m"] {
+  margin-inline-start: 0 !important;
+}
+[data-nogemini-fix~="p"] {
+  padding-inline-start: 0 !important;
+}
+[data-nogemini-fix~="g"] {
+  grid-column: 1 / -1 !important;
+}
+
+/* ---- Feature #2: our plain "Google Search" button ------------------------
+ * Mimics Google's classic button; follows the system light/dark theme. */
+.nogemini-btnrow[data-nogemini-own] {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 18px 0 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+.nogemini-btnrow[data-nogemini-own] .nogemini-btn {
+  box-sizing: border-box !important;
+  height: 36px !important;
+  min-width: 54px !important;
+  margin: 11px 4px !important;
+  padding: 0 16px !important;
+  border: 1px solid #f8f9fa !important;
+  border-radius: 8px !important;
+  background: #f8f9fa !important;
+  color: #3c4043 !important;
+  font: 14px/27px Arial, sans-serif !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+.nogemini-btnrow[data-nogemini-own] .nogemini-btn:hover {
+  border-color: #dadce0 !important;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1) !important;
+  color: #202124 !important;
+}
+.nogemini-btnrow[data-nogemini-own] .nogemini-btn:focus-visible {
+  outline: 2px solid #4285f4 !important;
+  outline-offset: 2px !important;
+}
+@media (prefers-color-scheme: dark) {
+  .nogemini-btnrow[data-nogemini-own] .nogemini-btn {
+    border-color: #303134 !important;
+    background: #303134 !important;
+    color: #e8eaed !important;
+  }
+  .nogemini-btnrow[data-nogemini-own] .nogemini-btn:hover {
+    border-color: #5f6368 !important;
+    color: #e8eaed !important;
+  }
+}
